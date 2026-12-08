@@ -1,0 +1,23 @@
+{
+ "setup_version": "v3",
+ "alpha": 10.0,
+ "cadence": "M",
+ "k": 0.5,
+ "lgb": {
+  "n_estimators": 100,
+  "learning_rate": 0.05,
+  "max_depth": 3,
+  "num_leaves": 7,
+  "objective": "l1",
+  "random_state": 42,
+  "verbose": -1
+ },
+ "band_ridge": [
+  0.03233530272601377,
+  0.043089483138136424
+ ],
+ "band_lgb": [
+  0.05356105733565644,
+  0.07465166928081221
+ ]
+}

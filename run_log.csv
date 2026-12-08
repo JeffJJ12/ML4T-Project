@@ -1,0 +1,35 @@
+time,git_commit,script,family,trial,config,window,metric,value,decision,n_trials
+2026-12-08T09:49:45,8eb53cc,manual,pre_v3_history,unlogged_setups,{},n/a,note,,about 10 setups tried before the ledger existed,10
+2026-12-08T09:49:45,8eb53cc,manual,holdout_contamination,rule_baseline_run,{},2022-2023,note,,rule-baseline holdout script was run before setup v3; holdout NOT fully sealed,0
+2026-12-08T09:49:46,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=0.01,"{""alpha"": 0.01}",2010-01-04..2021-12-01,val_ic_spy,0.07049869672207748,,1
+2026-12-08T09:49:46,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=0.01,"{""alpha"": 0.01}",2010-01-04..2021-12-01,val_sharpe_ann,0.733290364996785,,1
+2026-12-08T09:49:46,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=0.1,"{""alpha"": 0.1}",2010-01-04..2021-12-01,val_ic_spy,0.07050894783432765,,1
+2026-12-08T09:49:46,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=0.1,"{""alpha"": 0.1}",2010-01-04..2021-12-01,val_sharpe_ann,0.733290364996785,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=1,"{""alpha"": 1}",2010-01-04..2021-12-01,val_ic_spy,0.07069355896595093,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=1,"{""alpha"": 1}",2010-01-04..2021-12-01,val_sharpe_ann,0.7424086096563148,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=10.0,"{""alpha"": 10.0}",2010-01-04..2021-12-01,val_ic_spy,0.07272141385793492,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=10.0,"{""alpha"": 10.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.7246059505839273,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=100.0,"{""alpha"": 100.0}",2010-01-04..2021-12-01,val_ic_spy,0.07559764751084976,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=100.0,"{""alpha"": 100.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.6805098439843957,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=1000.0,"{""alpha"": 1000.0}",2010-01-04..2021-12-01,val_ic_spy,0.03402035978003995,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=1000.0,"{""alpha"": 1000.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.7869940911881421,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=10000.0,"{""alpha"": 10000.0}",2010-01-04..2021-12-01,val_ic_spy,-0.03761274773474974,,1
+2026-12-08T09:49:47,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=10000.0,"{""alpha"": 10000.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.8412396956256483,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=100000.0,"{""alpha"": 100000.0}",2010-01-04..2021-12-01,val_ic_spy,-0.06813813334868149,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,ridge_alpha,alpha=100000.0,"{""alpha"": 100000.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.8315395694240504,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,W_k=0.0,"{""cadence"": ""W"", ""k"": 0.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.7246059505839273,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,W_k=0.0,"{""cadence"": ""W"", ""k"": 0.0}",2010-01-04..2021-12-01,val_turnover,8.484,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,W_k=0.25,"{""cadence"": ""W"", ""k"": 0.25}",2010-01-04..2021-12-01,val_sharpe_ann,0.6988459878963602,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,W_k=0.25,"{""cadence"": ""W"", ""k"": 0.25}",2010-01-04..2021-12-01,val_turnover,3.528,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,W_k=0.5,"{""cadence"": ""W"", ""k"": 0.5}",2010-01-04..2021-12-01,val_sharpe_ann,0.7415772875620981,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,W_k=0.5,"{""cadence"": ""W"", ""k"": 0.5}",2010-01-04..2021-12-01,val_turnover,2.52,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,M_k=0.0,"{""cadence"": ""M"", ""k"": 0.0}",2010-01-04..2021-12-01,val_sharpe_ann,0.6883880733804215,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,M_k=0.0,"{""cadence"": ""M"", ""k"": 0.0}",2010-01-04..2021-12-01,val_turnover,4.62,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,M_k=0.25,"{""cadence"": ""M"", ""k"": 0.25}",2010-01-04..2021-12-01,val_sharpe_ann,0.7475759343439412,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,M_k=0.25,"{""cadence"": ""M"", ""k"": 0.25}",2010-01-04..2021-12-01,val_turnover,2.436,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,M_k=0.5,"{""cadence"": ""M"", ""k"": 0.5}",2010-01-04..2021-12-01,val_sharpe_ann,0.7516905346002918,,1
+2026-12-08T09:49:48,8eb53cc,09_validate_and_freeze.py,band_cadence,M_k=0.5,"{""cadence"": ""M"", ""k"": 0.5}",2010-01-04..2021-12-01,val_turnover,1.8479999999999999,,1
+2026-12-08T09:49:49,8eb53cc,09_validate_and_freeze.py,lightgbm,frozen_cfg,"{""n_estimators"": 100, ""learning_rate"": 0.05, ""max_depth"": 3, ""num_leaves"": 7, ""objective"": ""l1"", ""random_state"": 42, ""verbose"": -1}",2010-01-04..2021-12-01,val_ic_spy,0.008875201377698616,,1
+2026-12-08T09:49:49,8eb53cc,09_validate_and_freeze.py,lightgbm,frozen_cfg,"{""n_estimators"": 100, ""learning_rate"": 0.05, ""max_depth"": 3, ""num_leaves"": 7, ""objective"": ""l1"", ""random_state"": 42, ""verbose"": -1}",2010-01-04..2021-12-01,val_sharpe_ann,0.8485967595750852,,1
+2026-12-08T09:49:49,8eb53cc,09_validate_and_freeze.py,rule_baseline,q70_q875,{},2010-01-04..2021-12-01,val_sharpe_ann,0.8125351199047679,,1
+2026-12-08T09:50:07,8eb53cc,08_check_ic.py,ic_check,spy_ridge,"{""alpha"": 10.0}",val,ic_spy_hac,0.07272141385793492,"CI[-0.044,0.189] shuffled_p=0.050",0

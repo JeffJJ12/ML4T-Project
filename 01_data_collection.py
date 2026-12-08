@@ -12,7 +12,7 @@ end_date = "2024-01-01"
 print("Downloading historical data from Yahoo Finance...")
 raw_data = yf.download(tickers, start=start_date, end=end_date, auto_adjust=True)['Close']
 
-clean_data = raw_data.ffill()
+clean_data = raw_data.dropna()
 clean_data = clean_data.dropna()
 
 # 2. Calculating Returns and Excess Returns
@@ -66,7 +66,7 @@ for asset in ['SPY', 'GLD']:
     df[f'{asset}_Target_Label'] = forward_return_21 / trailing_vol_21
 
 # 6. Save Data to Parquet
-df_final = df.dropna()
+df_final = df.dropna(subset=[c for c in df.columns if "Target_Label" not in c])
 parquet_filename = "ml_features_dataset.parquet"
 df_final.to_parquet(parquet_filename)
 
