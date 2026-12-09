@@ -11,8 +11,26 @@ COST = 0.0005
 LEDGER = "run_log.csv"
 SPY_F = ["SPY_Vol_20", "SPY_Vol_60", "SPY_EWMA_Vol_20", "SPY_Mom_21", "SPY_DD_252", "SPY_GLD_Corr_60"]
 GLD_F = ["GLD_Vol_20", "GLD_Vol_60", "GLD_EWMA_Vol_20", "GLD_Mom_21", "GLD_DD_252", "SPY_GLD_Corr_60"]
-RF_DAILY = 0.0   # TODO feedback #2: replace with daily T-bill rate
+TBILL_FILE = "tbill_daily.csv"
 
+
+def load_tbill():
+    if not os.path.exists(TBILL_FILE):
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3"
+        t = pd.read_csv(url, na_values=["."])
+        t.columns = ["Date", "DTB3"]
+        t["Date"] = pd.to_datetime(t["Date"])
+        t.set_index("Date")["DTB3"].to_csv(TBILL_FILE)
+    t = pd.read_csv(TBILL_FILE, index_col=0, parse_dates=True).iloc[:, 0]
+    return t.ffill() / 100 / 252
+
+
+def get_rf(idx):
+    try:
+        return load_tbill().reindex(idx, method="ffill").fillna(0.0)
+    except Exception as e:
+        print("WARNING: T-bill rate unavailable, using rf=0:", e)
+        return pd.Series(0.0, index=idx)
 
 def build_features(df):
     df = df.copy()
@@ -131,7 +149,7 @@ def static_mix(rets, w=(1 / 3, 1 / 3, 1 / 3)):
 
 def perf(bt):
     r = bt["net"]
-    ex = r - RF_DAILY
+    ex = r - get_rf(r.index)
     cum = (1 + r).cumprod()
     dd = cum / cum.cummax() - 1
     below = dd < 0
@@ -143,7 +161,7 @@ def perf(bt):
 
 
 def sharpe_ci(r):
-    ex = r - RF_DAILY
+    ex = r - get_rf(r.index)
     sr = ex.mean() / ex.std(ddof=1)
     sk, ku = stats.skew(ex), stats.kurtosis(ex, fisher=False)
     se = np.sqrt((1 - sk * sr + (ku - 1) / 4 * sr ** 2) / (len(ex) - 1))
@@ -156,7 +174,7 @@ def var_cvar(r, q=0.05):
 
 
 def deflated_sharpe(r, n_trials, var_trial_sr_daily):
-    ex = r - RF_DAILY
+    ex = r - get_rf(r.index)
     sr, T = ex.mean() / ex.std(ddof=1), len(ex)
     sk, ku = stats.skew(ex), stats.kurtosis(ex, fisher=False)
     g = 0.5772156649
