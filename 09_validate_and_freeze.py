@@ -75,6 +75,7 @@ table = {"Ridge": bt_ridge, "LightGBM": bt_lgb, "Rule baseline": bt_rule,
 out = pd.DataFrame({k: c.perf(v) for k, v in table.items()}).T
 print("\nVALIDATION", WIN); print(out.round(3).to_string())
 out.to_csv("results_validation.csv")
+pd.DataFrame({k: v["net"] for k, v in table.items()}).to_csv("returns_validation.csv")
 
 # F. Ridge interpretation
 co = []

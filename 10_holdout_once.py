@@ -43,6 +43,7 @@ bt["SPY buy&hold"] = pd.DataFrame({"net": rets["SPY"], "turn": 0.0})
 table = pd.DataFrame({k: c.perf(v) for k, v in bt.items()}).T
 print(f"HOLDOUT {WIN}\n", table.round(3).to_string())
 table.to_csv("results_holdout.csv")
+pd.DataFrame({k: v["net"] for k, v in bt.items()}).to_csv("returns_holdout.csv")
 
 r = bt["Ridge"]["net"]
 sr, lo, hi = c.sharpe_ci(r)
