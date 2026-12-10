@@ -5,8 +5,10 @@ from scipy import stats
 from scipy.stats import rankdata
 from sklearn.preprocessing import StandardScaler
 
+SETUP_VERSION = "v4"
 H = 21
-HOLDOUT_START = "2022-01-01"
+HOLDOUT_START = "2025-01-01"
+HOLDOUT_END = "2026-12-01"
 COST = 0.0005
 LEDGER = "run_log.csv"
 SPY_F = ["SPY_Vol_20", "SPY_Vol_60", "SPY_EWMA_Vol_20", "SPY_Mom_21", "SPY_DD_252", "SPY_GLD_Corr_60"]
@@ -65,14 +67,12 @@ def load_data():
         df = add_labels(build_features(raw))
     return df.dropna(subset=SPY_F + GLD_F)
 
-
 def split(df):
-    tv = df[df.index < HOLDOUT_START].iloc[:-H]   # purge last H rows
-    ho = df[df.index >= HOLDOUT_START]
+    tv = df[df.index < HOLDOUT_START].iloc[:-H]
+    ho = df[(df.index >= HOLDOUT_START) & (df.index < HOLDOUT_END)]
     return tv, ho
 
-
-def wf_folds(idx, min_train_years=5, last_year=2021, gap=H):
+def wf_folds(idx, min_train_years=5, last_year=int(HOLDOUT_START[:4]) - 1, gap=H):
     out = []
     for y in range(idx[0].year + min_train_years, last_year + 1):
         va = np.where(idx.year == y)[0]
@@ -193,7 +193,7 @@ def _commit():
 
 def log_run(script, family, trial, config, window, metric, value, decision="", n_trials=1):
     row = dict(time=dt.datetime.now().isoformat(timespec="seconds"), git_commit=_commit(), script=script,
-               family=family, trial=trial, config=json.dumps(config, default=str), window=window,
+               family=f"{SETUP_VERSION}_{family}", trial=trial, config=json.dumps(config, default=str), window=window,
                metric=metric, value=value, decision=decision, n_trials=n_trials)
     pd.DataFrame([row]).to_csv(LEDGER, mode="a", header=not os.path.exists(LEDGER), index=False)
 

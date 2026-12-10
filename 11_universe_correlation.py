@@ -10,7 +10,7 @@ CAND = {"SPY": "US large cap", "QQQ": "US growth equity", "IWM": "US small cap",
 FILE = "candidate_etf_prices.csv"
 if not os.path.exists(FILE):
     import yfinance as yf
-    px = yf.download(list(CAND), start="2006-01-01", end="2024-01-01", auto_adjust=True, progress=False)["Close"]
+    px = yf.download(list(CAND), start="2006-01-01", end="2025-01-01", auto_adjust=True, progress=False)["Close"]
     px.to_csv(FILE)
 px = pd.read_csv(FILE, index_col=0, parse_dates=True)
 r = px.pct_change()

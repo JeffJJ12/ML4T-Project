@@ -8,7 +8,7 @@ if os.path.exists("candidate_etf_prices.csv"):
     ief = pd.read_csv("candidate_etf_prices.csv", index_col=0, parse_dates=True)["IEF"]
 else:
     import yfinance as yf
-    ief = yf.download("IEF", start="2006-01-01", end="2024-01-01", auto_adjust=True, progress=False)["Close"].squeeze()
+    ief = yf.download("IEF", start="2006-01-01", end="2025-01-01", auto_adjust=True, progress=False)["Close"].squeeze()
 
 df = c.load_data()
 df["IEF_Price"] = ief.reindex(df.index, method="ffill")

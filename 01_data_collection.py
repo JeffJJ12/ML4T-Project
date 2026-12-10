@@ -7,7 +7,7 @@ warnings.filterwarnings("ignore")
 # 1. Data Downloading
 tickers = ["SPY", "GLD", "SHY"]
 start_date = "2005-01-01"
-end_date = "2024-01-01"
+end_date = "2026-12-01"
 
 print("Downloading historical data from Yahoo Finance...")
 raw_data = yf.download(tickers, start=start_date, end=end_date, auto_adjust=True)['Close']

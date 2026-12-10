@@ -4,6 +4,9 @@ from sklearn.preprocessing import StandardScaler
 import lightgbm as lgb
 import common as c
 
+if "--go" not in sys.argv:
+    sys.exit("Holdout locked. Run with --go only when told to.")
+
 S = "10_holdout_once.py"
 if os.path.exists("holdout_done.flag") and "--force" not in sys.argv:
     sys.exit("STOP: holdout already used. Re-running = contamination.")

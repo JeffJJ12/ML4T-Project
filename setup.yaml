@@ -1,8 +1,8 @@
-setup_version: "v3"
-changes_from_v2: "weekly decisions + no-trade band (turnover fix); last 21 rows before holdout purged; execution is close-to-close (no Open prices yet)"
+setup_version: "v4"
+changes_from_v3: "holdout moved to 2025-01-01 onward because 2022-2023 was viewed under v3; 2022-2024 is now ordinary validation data"
 assets: {risky: ["SPY", "GLD"], parking: "SHY"}
-data: {start: "2006-01-01", end_exclusive: "2024-01-01"}
-split: {holdout_start: "2022-01-01", holdout_end_exclusive: "2024-01-01"}
+data: {start: "2006-01-01", end_exclusive: "2026-12-01"}
+split: {holdout_start: "2025-01-01", holdout_end_exclusive: "2026-12-01"}
 allocation: {spy_sleeve: 0.50, gld_sleeve: 0.50, long_only: true, leverage: false}
 execution: {signal_time: "close", execution_time: "close_to_close", rebalance: "weekly_or_monthly_chosen_in_validation", band: "k * std(validation scores)", initial_state: "SHY"}
 costs: {per_traded_notional: 0.0005, charge_initial_entry: true}
