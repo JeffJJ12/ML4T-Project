@@ -3,7 +3,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-d = pd.read_csv("market_data.csv", index_col="Date", parse_dates=True)
+d = pd.read_parquet("ml_features_dataset.parquet")
 d = d[d.index < "2025-01-01"]
 r = d[["SPY_Return", "SHY_Return", "GLD_Return"]]
 roll = r["SPY_Return"].rolling(252).corr(r["SHY_Return"])

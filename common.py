@@ -62,9 +62,7 @@ def load_data():
         if "SPY_FwdRet" not in df:
             df = df.join(add_labels(df)[["SPY_FwdRet", "GLD_FwdRet"]])
     else:
-        raw = pd.read_csv("market_data.csv", index_col="Date", parse_dates=True)
-        raw = raw[[c for c in raw.columns if c.endswith(("_Price", "_Return"))]]
-        df = add_labels(build_features(raw))
+        raise FileNotFoundError("ml_features_dataset.parquet not found. Run 01_data_collection.py first.")
     return df.dropna(subset=SPY_F + GLD_F)
 
 def split(df):
