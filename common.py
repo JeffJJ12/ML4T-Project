@@ -214,3 +214,38 @@ def trial_sharpe_var_daily():
     d = pd.read_csv(LEDGER)
     s = d[d.metric == "val_sharpe_ann"].drop_duplicates(["family", "trial"])["value"].astype(float)
     return (s.var() / 252) if len(s) > 1 else 0.05 / 252
+
+# ---------------- frozen strategies on the validation window (no holdout)
+def validation_strategies():
+    from sklearn.linear_model import Ridge
+    import lightgbm as lgb
+    cfg = json.load(open("frozen_config.json"))
+    df = load_data()
+    tv, _ = split(df)
+    folds = wf_folds(tv.index)
+    rets_all = get_rets(tv)
+    val_idx = tv.index[folds[0][1][0]:]
+    m = decision_mask(tv.index, cfg["cadence"])
+
+    def strat(ps, pg, bands):
+        st_s = state_path((ps > bands[0]).fillna(False).values, (ps < -bands[0]).fillna(False).values, m)
+        st_g = state_path((pg > bands[1]).fillna(False).values, (pg < -bands[1]).fillna(False).values, m)
+        return run_backtest(rets_all, weights_from_states(tv.index, st_s, st_g)).loc[val_idx]
+
+    ps = oos_pred(tv, SPY_F, "SPY_Target_Label", lambda: Ridge(alpha=cfg["alpha"]), folds)
+    pg = oos_pred(tv, GLD_F, "GLD_Target_Label", lambda: Ridge(alpha=cfg["alpha"]), folds)
+    ls = oos_pred(tv, SPY_F, "SPY_Target_Label", lambda: lgb.LGBMRegressor(**cfg["lgb"]), folds)
+    lg = oos_pred(tv, GLD_F, "GLD_Target_Label", lambda: lgb.LGBMRegressor(**cfg["lgb"]), folds)
+    tr0 = tv.iloc[folds[0][0]]
+    sts = {}
+    for a in ["SPY", "GLD"]:
+        lo, hi = tr0[f"{a}_Vol_20"].quantile(0.70), tr0[f"{a}_Vol_20"].quantile(0.875)
+        sts[a] = state_path((tv[f"{a}_Vol_20"].shift(1) < lo).values, (tv[f"{a}_Vol_20"].shift(1) > hi).values, m)
+    r = rets_all.loc[val_idx]
+    mix = lambda w: static_mix(r, w).assign(gross=lambda d: d["net"])
+    out = {"Ridge": strat(ps, pg, cfg["band_ridge"]), "LightGBM": strat(ls, lg, cfg["band_lgb"]),
+           "Rule baseline": run_backtest(rets_all, weights_from_states(tv.index, sts["SPY"], sts["GLD"])).loc[val_idx],
+           "Static 1/3 mix": mix((1 / 3, 1 / 3, 1 / 3)), "60/40 SPY/SHY": mix((0.6, 0.0, 0.4)),
+           "SPY buy&hold": pd.DataFrame({"net": r["SPY"], "gross": r["SPY"], "turn": 0.0})}
+    return dict(cfg=cfg, tv=tv, folds=folds, val_idx=val_idx, rets=r, strategies=out,
+                preds={"ridge": (ps, pg), "lgb": (ls, lg)})

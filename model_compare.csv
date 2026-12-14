@@ -1,0 +1,13 @@
+asset,comparison,ic,ci_lo,ci_hi,pct_pos_folds
+SPY,Rule (-Vol_20),0.0822,-0.0295,0.1939,0.3333
+SPY,Ridge,0.0443,-0.057,0.1456,0.6667
+SPY,LightGBM,0.0058,-0.0911,0.1026,0.4667
+SPY,delta: Ridge minus Rule (-Vol_20),-0.038,-0.1742,0.0983,
+SPY,delta: LightGBM minus Ridge,-0.0385,-0.1273,0.0503,
+SPY,delta: LightGBM minus Rule (-Vol_20),-0.0765,-0.2011,0.0482,
+GLD,Rule (-Vol_20),0.0294,-0.0836,0.1425,0.5333
+GLD,Ridge,-0.0256,-0.1403,0.0892,0.5333
+GLD,LightGBM,0.0365,-0.0752,0.1482,0.5333
+GLD,delta: Ridge minus Rule (-Vol_20),-0.055,-0.2166,0.1066,
+GLD,delta: LightGBM minus Ridge,0.0621,-0.0436,0.1678,
+GLD,delta: LightGBM minus Rule (-Vol_20),0.0071,-0.1703,0.1844,
