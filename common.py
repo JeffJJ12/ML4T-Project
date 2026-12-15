@@ -6,6 +6,10 @@ from scipy.stats import rankdata
 from sklearn.preprocessing import StandardScaler
 
 SETUP_VERSION = "v4"
+# Rehearsal mode (REHEARSAL=1): pretend the holdout is 2023-2024 (already-seen data) to test the holdout tools safely.
+if os.environ.get("REHEARSAL") == "1":
+    HOLDOUT_START, HOLDOUT_END = "2023-01-01", "2024-12-31"
+OUT_DIR = "rehearsal" if os.environ.get("REHEARSAL") == "1" else "holdout"
 H = 21
 HOLDOUT_START = "2025-01-01"
 HOLDOUT_END = "2026-12-01"

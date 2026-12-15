@@ -4,7 +4,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 val = pd.read_csv("returns_validation.csv", index_col=0, parse_dates=True)
-ho = pd.read_csv("returns_holdout.csv", index_col=0, parse_dates=True)
+hb = pd.read_csv("holdout/backtests.csv", index_col=0, parse_dates=True)
+ho = hb[[x for x in hb.columns if x.endswith("|net")]].rename(columns=lambda x: x.split("|")[0])
 boundary = ho.index[0]
 
 fig, ax = plt.subplots(figsize=(9, 5))

@@ -86,6 +86,6 @@ co = pd.DataFrame(co, columns=c.SPY_F)
 print(pd.DataFrame({"mean_coef": co.mean(), "sign_consistency": (np.sign(co) == np.sign(co.mean())).mean()}).round(3))
 print("per-fold IC (SPY):", np.round(c.fold_ics(ps, tv.SPY_Target_Label, folds), 3))
 
-json.dump({"setup_version": "v3", "alpha": ALPHA, "cadence": CAD, "k": K, "lgb": LGB,
+json.dump({"setup_version": c.SETUP_VERSION, "alpha": ALPHA, "cadence": CAD, "k": K, "lgb": LGB,
            "band_ridge": [bs, bg], "band_lgb": [bs_l, bg_l]}, open("frozen_config.json", "w"), indent=1)
 print("frozen_config.json written. Trials in ledger:", c.trial_count())
