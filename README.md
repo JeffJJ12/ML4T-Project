@@ -1,5 +1,7 @@
 # ML4T-assignment
 
+> **Status note (final setup v4).** The text below is the midterm proposal (setup v1) and is out of date. The final setup is v4 (see `setup.yaml` and `frozen_config.json`). The holdout is **2025-01-02 to 2026-11-30**, not 2022-2023. Signals are taken at the close and trades fill at the same close (close to close), not at the next open. The risk-free rate is the 3-month T-bill (FRED DTB3), not SHY. The midterm scripts that still use the 2022 split were moved to `archive_v1/`. Figures from `14_make_figures.py` are not stored in git, so any chart that marks the holdout start at 2022 comes from an older version of the code: pull the latest version and run the script again.
+
 **Midterm Proposal Concept: Risk-Based Rotation Between SPY, GLD and SHY**
 
 **1. Idea and mechanism.** We build a machine learning strategy that moves money away from an asset when its forecast risk is too high. Market volatility clusters, meaning calm periods tend to follow calm periods and turbulent periods follow turbulent ones, so recent risk is informative about near-future risk. The strategy uses this to reduce exposure to a risky asset when risk rises and to hold the safer asset instead. The source of edge is risk compensation: the strategy tries to keep risk-adjusted returns high by avoiding stretches where the risk taken is not rewarded. We will stop and report a null result if the strategy cannot beat its non-ML baseline and a passive benchmark after costs on the validation period, or if its signal's confidence interval includes zero.
